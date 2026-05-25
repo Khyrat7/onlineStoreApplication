@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign in — Yassine Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#111827', ink2:'#1f2937', mute:'#6b7280', line:'#e5e7eb',
+              surface:'#FAFAF7', accent:'#D97757', accent2:'#c2613f',
+              ok:'#15803d', err:'#b91c1c' },
+    fontFamily: { sans:['Inter','ui-sans-serif','sans-serif'], serif:['Fraunces','ui-serif','Georgia','serif'] }
+  }}};
+</script>
+<style>
+  html,body{background:#FAFAF7;color:#111827;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:4px}
+  /* Floating-label inputs */
+  .field { position:relative; }
+  .field input {
+    width:100%; background:#fff; border:1px solid #e5e7eb; border-radius:10px;
+    padding:22px 14px 10px 14px; font-size:15px; color:#111827;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .field input:hover { border-color:#cbd5e1; }
+  .field input:focus { outline:none; border-color:#111827; box-shadow:0 0 0 3px rgba(17,24,39,0.08); }
+  .field label {
+    position:absolute; left:14px; top:14px; font-size:14px; color:#6b7280;
+    transition: transform 160ms ease, font-size 160ms ease, color 160ms ease;
+    pointer-events:none;
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label {
+    transform: translateY(-9px); font-size:11px; letter-spacing:.04em; color:#374151;
+  }
+  .field.error input { border-color:#b91c1c; }
+  .field.error input:focus { box-shadow:0 0 0 3px rgba(185,28,28,0.12); }
+  .field.success input { border-color:#15803d; }
+  .field.success input:focus { box-shadow:0 0 0 3px rgba(21,128,61,0.12); }
+  /* Custom checkbox */
+  .check { width:18px; height:18px; border:1.5px solid #9ca3af; border-radius:4px;
+           display:inline-grid; place-items:center; background:#fff;
+           transition: border-color 160ms, background 160ms; }
+  input[type="checkbox"]:checked + .check { background:#111827; border-color:#111827; }
+  input[type="checkbox"]:checked + .check svg { opacity:1; }
+  .check svg { opacity:0; }
+  /* Subtle ken-burns on hero image */
+  @keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.08); } }
+  .kb { animation: kb 18s ease-in-out infinite alternate; }
+</style>
+</head>
+<body>
+
+<main class="min-h-screen grid lg:grid-cols-2">
+  <!-- ============================================================== -->
+  <!-- LEFT — full-bleed lifestyle image                               -->
+  <!-- ============================================================== -->
+  <aside class="relative hidden lg:block overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80"
+         alt="Soft natural light falling on folded linens and a ceramic vase."
+         class="absolute inset-0 w-full h-full object-cover kb" />
+    <!-- gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black/55"></div>
+
+    <!-- top-left logo -->
+    <a href="index.html" class="absolute top-8 left-10 text-white font-serif text-xl tracking-tight">
+      Yassine<span class="text-accent">.</span>
+    </a>
+
+    <!-- tagline anchored bottom-left -->
+    <div class="absolute bottom-14 left-10 right-10 text-white">
+      <p class="text-[11px] tracking-[0.22em] uppercase mb-5 text-white/80">Spring Edition · 2026</p>
+      <p class="font-serif font-light text-[40px] leading-[1.08] max-w-md">
+        Quietly considered.<br/>
+        <em class="not-italic text-accent">Built to last.</em>
+      </p>
+    </div>
+
+    <!-- tiny crest bottom-right -->
+    <p class="absolute bottom-8 right-10 text-[11px] tracking-[0.22em] uppercase text-white/70">Casablanca · est. 2019</p>
+  </aside>
+
+  <!-- ============================================================== -->
+  <!-- RIGHT — form column                                             -->
+  <!-- ============================================================== -->
+  <section class="bg-white px-6 sm:px-10 lg:px-16 py-10 sm:py-14 flex flex-col">
+
+    <!-- compact header (no global nav on this page) -->
+    <div class="flex items-center justify-between lg:hidden mb-10">
+      <a href="index.html" class="font-serif text-xl">Yassine<span class="text-accent">.</span></a>
+      <a href="index.html" class="text-sm text-mute hover:text-ink">Back to store</a>
+    </div>
+    <div class="hidden lg:flex items-center justify-end mb-10">
+      <a href="index.html" class="text-sm text-mute hover:text-ink inline-flex items-center gap-2 group">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back to store
+      </a>
+    </div>
+
+    <div class="max-w-[420px] w-full mx-auto flex-1 flex flex-col justify-center">
+      <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-3">Welcome back</p>
+      <h1 class="font-serif text-[36px] sm:text-[42px] leading-[1.05] tracking-tight">Sign in to your account</h1>
+      <p class="mt-3 text-[14px] text-mute">Track orders, save your favorites and get to checkout faster.</p>
+
+      <!-- Primary form -->
+      <form class="mt-10 space-y-4" onsubmit="event.preventDefault();">
+        <div class="field">
+          <input id="email" type="email" placeholder=" " autocomplete="email" required />
+          <label for="email">Email address</label>
+        </div>
+        <div class="field">
+          <input id="password" type="password" placeholder=" " autocomplete="current-password" required minlength="6"/>
+          <label for="password">Password</label>
+          <button type="button" id="togglePw" aria-label="Show password"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink p-2 rounded-full">
+            <svg id="eyeOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeShut" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="hidden"><path d="M3 3l18 18"/><path d="M10.6 6.1A10.9 10.9 0 0 1 12 6c6.5 0 10 6 10 6a16.4 16.4 0 0 1-3 3.8"/><path d="M6.2 7.3A16.4 16.4 0 0 0 2 12s3.5 6 10 6a10.6 10.6 0 0 0 4.4-1"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" class="sr-only peer" />
+            <span class="check">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg>
+            </span>
+            <span class="text-[13px] text-ink2">Remember me</span>
+          </label>
+          <a href="#" class="text-[13px] text-mute hover:text-ink underline underline-offset-4 decoration-line hover:decoration-ink">Forgot password?</a>
+        </div>
+
+        <button class="w-full bg-ink hover:bg-ink2 text-white font-medium text-[14px] py-4 rounded-full transition-colors mt-2">
+          Sign in
+        </button>
+      </form>
+
+      <!-- divider -->
+      <div class="mt-8 flex items-center gap-4">
+        <span class="h-px flex-1 bg-line"></span>
+        <span class="text-[11px] tracking-[0.18em] uppercase text-mute">or continue with</span>
+        <span class="h-px flex-1 bg-line"></span>
+      </div>
+
+      <!-- social -->
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <button class="flex items-center justify-center gap-2 border border-line bg-white hover:bg-surface hover:border-ink2 transition-colors py-3.5 rounded-full text-[14px] font-medium">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4H24v8h12.7c-.3 2.1-2 5.2-5.7 7.3l7.7 6c4.5-4.2 7.8-10.4 7.8-17.3z"/>
+            <path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/>
+            <path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.7-6c-2.1 1.5-5 2.5-8.3 2.5-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/>
+          </svg>
+          Google
+        </button>
+        <button class="flex items-center justify-center gap-2 border border-line bg-white hover:bg-surface hover:border-ink2 transition-colors py-3.5 rounded-full text-[14px] font-medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.4-1.1-1.6-2.7-1.8-3.3-1.9-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.4 5.4c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/>
+          </svg>
+          Apple
+        </button>
+      </div>
+
+      <p class="mt-10 text-center text-[13px] text-mute">
+        New here?
+        <a href="#" class="text-ink font-medium underline underline-offset-4 decoration-line hover:decoration-ink hover:text-accent">Create an account</a>
+      </p>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- SECONDARY EXAMPLE — validation states                           -->
+    <!-- ============================================================== -->
+    <details class="max-w-[420px] w-full mx-auto mt-16 mb-4">
+      <summary class="cursor-pointer text-[11px] tracking-[0.22em] uppercase text-mute hover:text-ink list-none flex items-center gap-2">
+        <span class="inline-block w-6 h-px bg-line"></span>
+        Validation states reference
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="transition-transform group-open:rotate-90"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="mt-6 p-6 rounded-2xl bg-surface border border-line space-y-4">
+        <p class="text-[12px] text-mute">A reference for the design system — these aren't part of the primary form above.</p>
+        <!-- error -->
+        <div class="field error">
+          <input id="emailErr" type="email" value="not-an-email" placeholder=" " />
+          <label for="emailErr">Email address</label>
+        </div>
+        <p class="flex items-center gap-2 text-[12px] text-err -mt-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          Please enter a valid email address.
+        </p>
+        <!-- success -->
+        <div class="field success">
+          <input id="emailOk" type="email" value="hi@yassine.store" placeholder=" " />
+          <label for="emailOk">Email address</label>
+        </div>
+        <p class="flex items-center gap-2 text-[12px] text-ok -mt-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 5 5L20 7"/></svg>
+          Account found — ready to sign in.
+        </p>
+        <!-- disabled button -->
+        <button disabled class="w-full bg-line text-mute font-medium text-[14px] py-4 rounded-full cursor-not-allowed">Sign in · disabled</button>
+      </div>
+    </details>
+
+    <!-- minimal foot for legal -->
+    <p class="max-w-[420px] w-full mx-auto mt-6 text-center text-[11px] text-mute">
+      By signing in you agree to our <a href="#" class="underline underline-offset-2 hover:text-ink">Terms</a> and <a href="#" class="underline underline-offset-2 hover:text-ink">Privacy Policy</a>.
+    </p>
+  </section>
+</main>
+
+<script>
+  // Password show/hide (tiny inline script — allowed)
+  (function(){
+    const btn = document.getElementById('togglePw');
+    const input = document.getElementById('password');
+    const open = document.getElementById('eyeOpen');
+    const shut = document.getElementById('eyeShut');
+    btn.addEventListener('click', () => {
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      open.classList.toggle('hidden', isPw);
+      shut.classList.toggle('hidden', !isPw);
+      btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+    });
+  })();
+</script>
+</body>
+</html>

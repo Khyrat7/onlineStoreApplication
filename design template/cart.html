@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your bag — Yassine Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#111827', ink2:'#1f2937', mute:'#6b7280', line:'#e5e7eb',
+              surface:'#FAFAF7', accent:'#D97757', accent2:'#c2613f',
+              ok:'#15803d', warn:'#b45309', err:'#b91c1c' },
+    fontFamily: { sans:['Inter','ui-sans-serif','sans-serif'], serif:['Fraunces','ui-serif','Georgia','serif'] }
+  }}};
+</script>
+<style>
+  html,body{background:#FAFAF7;color:#111827;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:4px}
+  .qty button{ width:32px;height:32px;display:grid;place-items:center;color:#374151;transition:color 160ms,background 160ms;border-radius:999px}
+  .qty button:hover{ color:#111827; background:#f3f4f6 }
+  .qty input{ width:38px; text-align:center; background:transparent; border:0; font-variant-numeric: tabular-nums; font-weight:500; }
+  .qty input:focus{ outline:none; }
+  .stepper{ display:inline-flex; align-items:center; border:1px solid #e5e7eb; border-radius:999px; padding:2px; background:#fff;}
+  .remove:hover{ color:#b91c1c }
+  /* progress bar */
+  .ship-bar{ height:6px; background:#eceae3; border-radius:999px; overflow:hidden; }
+  .ship-bar > span{ display:block; height:100%; background:linear-gradient(90deg,#D97757,#c2613f); width:74%; border-radius:999px; }
+</style>
+</head>
+<body class="bg-surface text-ink">
+
+<!-- ============================================================== -->
+<!-- NAV                                                             -->
+<!-- ============================================================== -->
+<header class="sticky top-0 z-40 bg-white/92 backdrop-blur border-b border-line">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-xl tracking-tight">Yassine<span class="text-accent">.</span></a>
+    <nav class="hidden md:flex items-center gap-10 text-sm" aria-label="Primary">
+      <a class="hover:text-accent" href="index.html">Home</a>
+      <a class="hover:text-accent" href="products.html">Products</a>
+      <a class="hover:text-accent" href="index.html#about">About</a>
+    </nav>
+    <div class="flex items-center gap-1">
+      <button class="p-2 rounded-full hover:bg-black/5" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a href="login.html" class="p-2 rounded-full hover:bg-black/5" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a href="cart.html" class="relative p-2 rounded-full bg-black/[.04]" aria-label="Cart, 3 items" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7V5a3 3 0 1 1 6 0v2"/></svg>
+        <span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-semibold flex items-center justify-center">3</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1280px] mx-auto px-6 md:px-10 pt-10 md:pt-14 pb-24">
+
+  <!-- Header -->
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-2">Your bag</p>
+      <h1 class="font-serif text-4xl md:text-5xl tracking-tight">Bag <span class="text-mute font-sans text-2xl align-middle ml-2">3 items</span></h1>
+    </div>
+    <a href="products.html" class="hidden sm:inline-flex items-center gap-2 text-sm text-mute hover:text-ink">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Continue shopping
+    </a>
+  </div>
+
+  <div class="grid lg:grid-cols-[1fr_400px] gap-10 lg:gap-14 items-start">
+
+    <!-- ============================================================== -->
+    <!-- LINE ITEMS                                                      -->
+    <!-- ============================================================== -->
+    <section aria-labelledby="items">
+      <h2 id="items" class="sr-only">Items in your bag</h2>
+
+      <ul class="bg-white border border-line rounded-2xl divide-y divide-line">
+        <!-- Item 1 -->
+        <li class="p-5 md:p-7 flex gap-5 md:gap-7">
+          <a href="#" class="shrink-0 w-24 md:w-32 aspect-[4/5] bg-[#efece4] overflow-hidden rounded-lg">
+            <img alt="Cashmere crewneck on hanger" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80"/>
+          </a>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-[11px] tracking-[0.18em] uppercase text-mute mb-1">Knitwear</p>
+                <h3 class="font-serif text-[18px] md:text-[20px] leading-tight truncate"><a href="#" class="hover:text-accent">Cashmere Crewneck</a></h3>
+                <p class="text-xs text-mute mt-1.5">Color: Oat · Size: M</p>
+              </div>
+              <button class="remove text-mute -mt-1 -mr-1 p-2 rounded-full hover:bg-surface transition" aria-label="Remove Cashmere crewneck">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="flex items-end justify-between mt-auto pt-4">
+              <div class="stepper qty" role="group" aria-label="Quantity">
+                <button aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+                <input value="1" inputmode="numeric" aria-label="Quantity"/>
+                <button aria-label="Increase quantity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <p class="text-[15px] font-medium tabular-nums">$240.00</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- Item 2 — low stock -->
+        <li class="p-5 md:p-7 flex gap-5 md:gap-7">
+          <a href="#" class="shrink-0 w-24 md:w-32 aspect-[4/5] bg-[#efece4] overflow-hidden rounded-lg">
+            <img alt="Relaxed linen shirt" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=400&q=80"/>
+          </a>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-[11px] tracking-[0.18em] uppercase text-mute mb-1">Shirts</p>
+                <h3 class="font-serif text-[18px] md:text-[20px] leading-tight truncate"><a href="#" class="hover:text-accent">Relaxed Linen Shirt</a></h3>
+                <p class="text-xs text-mute mt-1.5">Color: Sand · Size: L</p>
+                <p class="inline-flex items-center gap-1.5 mt-3 text-[12px] text-warn bg-amber-50 border border-amber-100 px-2.5 py-1 rounded-full">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+                  Only 2 left in this size
+                </p>
+              </div>
+              <button class="remove text-mute -mt-1 -mr-1 p-2 rounded-full hover:bg-surface transition" aria-label="Remove Linen shirt">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="flex items-end justify-between mt-auto pt-4">
+              <div class="stepper qty" role="group" aria-label="Quantity">
+                <button aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+                <input value="2" inputmode="numeric" aria-label="Quantity"/>
+                <button aria-label="Increase quantity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <div class="text-right">
+                <p class="text-[15px] font-medium tabular-nums">$196.00</p>
+                <p class="text-[11px] text-mute tabular-nums">$98.00 ea · <span class="line-through">$140</span></p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="p-5 md:p-7 flex gap-5 md:gap-7">
+          <a href="#" class="shrink-0 w-24 md:w-32 aspect-[4/5] bg-[#efece4] overflow-hidden rounded-lg">
+            <img alt="Pair of stoneware mugs in clay tone" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=400&q=80"/>
+          </a>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <p class="text-[11px] tracking-[0.18em] uppercase text-mute mb-1">Home</p>
+                <h3 class="font-serif text-[18px] md:text-[20px] leading-tight truncate"><a href="#" class="hover:text-accent">Stoneware Mug · Set of 2</a></h3>
+                <p class="text-xs text-mute mt-1.5">Color: Clay · One size</p>
+              </div>
+              <button class="remove text-mute -mt-1 -mr-1 p-2 rounded-full hover:bg-surface transition" aria-label="Remove Stoneware mug">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="flex items-end justify-between mt-auto pt-4">
+              <div class="stepper qty" role="group" aria-label="Quantity">
+                <button aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+                <input value="1" inputmode="numeric" aria-label="Quantity"/>
+                <button aria-label="Increase quantity"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <p class="text-[15px] font-medium tabular-nums">$38.00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <!-- gift note (small soft helper, no clutter) -->
+      <details class="mt-6 group">
+        <summary class="cursor-pointer text-sm text-mute hover:text-ink inline-flex items-center gap-2 list-none">
+          <span class="w-7 h-7 rounded-full border border-line grid place-items-center group-open:bg-ink group-open:border-ink group-open:text-white transition">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg>
+          </span>
+          Add a gift note
+        </summary>
+        <textarea rows="3" class="mt-3 w-full bg-white border border-line rounded-xl p-4 text-sm focus:outline-none focus:border-ink resize-none" placeholder="Hand-written on cotton card, included in your parcel."></textarea>
+      </details>
+
+      <a href="products.html" class="sm:hidden mt-8 inline-flex items-center gap-2 text-sm text-mute hover:text-ink">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Continue shopping
+      </a>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SUMMARY                                                         -->
+    <!-- ============================================================== -->
+    <aside class="lg:sticky lg:top-28 self-start">
+      <div class="bg-white border border-line rounded-2xl p-6 md:p-7">
+        <h2 class="font-serif text-2xl tracking-tight">Order summary</h2>
+
+        <!-- Free shipping progress -->
+        <div class="mt-5 mb-6">
+          <div class="ship-bar mb-3" aria-hidden="true"><span></span></div>
+          <p class="text-[12px] text-mute">
+            You're <span class="text-ink font-medium">$19.00</span> away from free shipping over <span class="text-ink">$75</span>.
+          </p>
+        </div>
+
+        <dl class="text-sm space-y-3 border-t border-line pt-5">
+          <div class="flex justify-between"><dt class="text-mute">Subtotal</dt><dd class="tabular-nums">$474.00</dd></div>
+          <div class="flex justify-between"><dt class="text-mute">Shipping</dt><dd class="tabular-nums">$8.00</dd></div>
+          <div class="flex justify-between"><dt class="text-mute">Estimated tax</dt><dd class="tabular-nums">$37.92</dd></div>
+        </dl>
+
+        <!-- Promo -->
+        <form class="mt-5 flex gap-2" onsubmit="event.preventDefault(); var b=this.querySelector('button'); b.textContent='Applied ·'; b.disabled=true; b.classList.add('text-ok');">
+          <label class="sr-only" for="promo">Promo code</label>
+          <input id="promo" placeholder="Promo code" class="flex-1 bg-surface border border-line rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-ink"/>
+          <button class="text-sm font-medium border border-line bg-white px-4 py-2.5 rounded-full hover:border-ink transition-colors">Apply</button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-line flex items-baseline justify-between">
+          <span class="font-serif text-lg">Total</span>
+          <span class="font-serif text-2xl tabular-nums">$519.92</span>
+        </div>
+        <p class="text-[11px] text-mute mt-1">USD · taxes calculated at checkout</p>
+
+        <button class="mt-6 w-full bg-ink hover:bg-ink2 text-white text-[14px] font-medium py-4 rounded-full transition-colors inline-flex items-center justify-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+          Checkout securely
+        </button>
+        <a href="products.html" class="block text-center text-sm text-mute hover:text-ink mt-4 underline underline-offset-4 decoration-line hover:decoration-ink">Continue shopping</a>
+      </div>
+
+      <!-- Reassurance row -->
+      <div class="mt-5 px-1">
+        <ul class="grid grid-cols-2 gap-3 text-[12px] text-mute">
+          <li class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+            30-day easy returns
+          </li>
+          <li class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+            Secure SSL checkout
+          </li>
+        </ul>
+
+        <!-- payment methods -->
+        <div class="mt-5 flex items-center gap-2 flex-wrap">
+          <!-- Visa -->
+          <span class="h-7 w-11 rounded-md bg-white border border-line grid place-items-center" aria-label="Visa">
+            <svg width="28" height="10" viewBox="0 0 28 10"><text x="0" y="9" font-family="Inter,Arial" font-size="9" font-weight="700" fill="#1A1F71" letter-spacing="-0.5">VISA</text></svg>
+          </span>
+          <!-- Mastercard -->
+          <span class="h-7 w-11 rounded-md bg-white border border-line grid place-items-center" aria-label="Mastercard">
+            <svg width="28" height="14" viewBox="0 0 28 14"><circle cx="11" cy="7" r="6" fill="#EB001B"/><circle cx="17" cy="7" r="6" fill="#F79E1B" fill-opacity=".9"/></svg>
+          </span>
+          <!-- Amex -->
+          <span class="h-7 w-11 rounded-md grid place-items-center" style="background:#2E77BB" aria-label="American Express">
+            <svg width="28" height="10" viewBox="0 0 28 10"><text x="0" y="9" font-family="Inter,Arial" font-size="7" font-weight="700" fill="#fff" letter-spacing="0.5">AMEX</text></svg>
+          </span>
+          <!-- Apple Pay -->
+          <span class="h-7 w-11 rounded-md bg-black grid place-items-center" aria-label="Apple Pay">
+            <svg width="22" height="10" viewBox="0 0 22 10" fill="#fff"><path d="M3 1.5c.4-.5 1-.8 1.7-.8.1.6-.2 1.2-.6 1.7-.4.5-1 .9-1.7.8-.1-.6.2-1.3.6-1.7zm1.5 2.3c-1 0-1.8.6-2.2.6-.4 0-1.1-.6-1.8-.5-.9 0-1.7.5-2.2 1.4-1 1.6-.2 4 .8 5.3.5.6 1 1.3 1.7 1.3.7 0 1-.4 1.8-.4.8 0 1 .4 1.7.4.7 0 1.2-.6 1.6-1.2.5-.7.7-1.4.7-1.4s-1.4-.5-1.4-2c0-1.3 1.1-1.9 1.1-1.9-.6-.9-1.6-1-1.9-1z"/><text x="9" y="8" font-family="Inter,Arial" font-size="7" font-weight="600" fill="#fff">Pay</text></svg>
+          </span>
+          <!-- generic dot to balance -->
+          <span class="text-[11px] text-mute ml-1">& more at checkout</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- EMPTY STATE REFERENCE                                           -->
+  <!-- ============================================================== -->
+  <section class="mt-24 pt-12 border-t border-line">
+    <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-6 flex items-center gap-3">
+      <span class="inline-block w-8 h-px bg-line"></span>
+      Empty cart state · shown when there are no items
+    </p>
+    <div class="bg-white border border-line rounded-2xl p-10 md:p-16 text-center max-w-2xl mx-auto">
+      <!-- soft illustration: paper bag w/ tag -->
+      <div class="mx-auto w-24 h-24 mb-7 relative">
+        <svg viewBox="0 0 96 96" class="w-full h-full" aria-hidden="true">
+          <rect x="20" y="28" width="56" height="56" rx="6" fill="#FAFAF7" stroke="#E5E7EB" stroke-width="1.5"/>
+          <path d="M34 28v-4a14 14 0 0 1 28 0v4" fill="none" stroke="#E5E7EB" stroke-width="1.5"/>
+          <circle cx="48" cy="56" r="14" fill="none" stroke="#D97757" stroke-width="1.5"/>
+          <path d="M42 56h12M48 50v12" stroke="#D97757" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="font-serif text-2xl md:text-3xl tracking-tight">Your bag is empty</h2>
+      <p class="mt-3 text-sm text-mute max-w-md mx-auto">Nothing here yet. Have a look at what we've put together for spring — there's almost certainly something you'd like.</p>
+      <a href="products.html" class="mt-7 inline-flex items-center gap-2 bg-ink hover:bg-ink2 text-white text-[13px] font-medium px-6 py-3.5 rounded-full transition-colors">
+        Browse products
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="mt-4 text-xs text-mute">Or <a href="login.html" class="underline underline-offset-4 hover:text-ink">sign in</a> to see saved favorites.</p>
+    </div>
+  </section>
+</main>
+
+<!-- footer (condensed, matches products) -->
+<footer class="bg-white border-t border-line mt-10">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-12 grid grid-cols-2 md:grid-cols-4 gap-10">
+    <div class="col-span-2 md:col-span-1">
+      <p class="font-serif text-xl">Yassine<span class="text-accent">.</span></p>
+      <p class="mt-3 text-xs text-mute max-w-[14rem]">A small shop for everyday objects, carefully chosen.</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Shop</p>
+      <ul class="space-y-2 text-sm"><li><a href="products.html" class="hover:text-accent">Apparel</a></li><li><a href="products.html" class="hover:text-accent">Accessories</a></li><li><a href="products.html" class="hover:text-accent">Home</a></li><li><a href="products.html" class="hover:text-accent">New in</a></li></ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Help</p>
+      <ul class="space-y-2 text-sm"><li><a class="hover:text-accent" href="#">Shipping</a></li><li><a class="hover:text-accent" href="#">Returns</a></li><li><a class="hover:text-accent" href="#">Sizing</a></li><li><a class="hover:text-accent" href="#">Contact</a></li></ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Newsletter</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="you@example.com" class="flex-1 bg-surface border border-line px-3 py-2 rounded-full text-sm focus:outline-none focus:border-ink"/>
+        <button class="bg-ink text-white text-sm px-4 py-2 rounded-full hover:bg-ink2">→</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-mute">
+      <p>© 2026 Yassine Store. All rights reserved.</p>
+      <ul class="flex gap-5"><li><a class="hover:text-ink" href="#">Privacy</a></li><li><a class="hover:text-ink" href="#">Terms</a></li><li><a class="hover:text-ink" href="#">Cookies</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Quantity steppers
+  document.querySelectorAll('.qty').forEach(g => {
+    const input = g.querySelector('input');
+    const [dec, inc] = g.querySelectorAll('button');
+    const set = v => { input.value = Math.max(1, Math.min(99, v|0)); };
+    dec.addEventListener('click', () => set((+input.value || 1) - 1));
+    inc.addEventListener('click', () => set((+input.value || 1) + 1));
+    input.addEventListener('change', () => set(+input.value));
+  });
+</script>
+</body>
+</html>

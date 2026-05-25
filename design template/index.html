@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Yassine Store — Quietly considered. Built to last.</title>
+<meta name="description" content="Yassine Store. Premium everyday goods — apparel, accessories, home. Built to last." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:      '#111827',  // primary charcoal
+          ink2:     '#1f2937',
+          mute:     '#6b7280',
+          line:     '#e5e7eb',
+          surface:  '#FAFAF7',  // page bg
+          accent:   '#D97757',  // terracotta
+          accent2:  '#c2613f',  // darker terracotta for hover
+          ok:       '#15803d',
+          warn:     '#b45309',
+          err:      '#b91c1c',
+        },
+        fontFamily: {
+          sans:  ['Inter','ui-sans-serif','system-ui','sans-serif'],
+          serif: ['Fraunces','ui-serif','Georgia','serif'],
+        },
+        letterSpacing: { tightish: '-0.015em' },
+      },
+    },
+  };
+</script>
+
+<style>
+  html, body { background:#FAFAF7; color:#111827; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-serif { font-feature-settings: "ss01","ss02"; }
+  /* Visible focus ring across the app */
+  :focus-visible { outline: 2px solid #111827; outline-offset: 2px; border-radius: 2px; }
+  /* Hover transitions used across product cards (subtle scale 1.02, 200ms ease) */
+  .hover-lift { transition: transform 220ms ease, box-shadow 220ms ease; }
+  .hover-lift:hover { transform: translateY(-2px); }
+  .img-zoom img { transition: transform 600ms cubic-bezier(.2,.6,.2,1); }
+  .img-zoom:hover img { transform: scale(1.04); }
+  /* Fade-in on load for hero */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:none; } }
+  .fade-up { animation: fadeUp 700ms ease both; }
+  .fade-up.delay-1 { animation-delay: 120ms; }
+  .fade-up.delay-2 { animation-delay: 240ms; }
+  .fade-up.delay-3 { animation-delay: 360ms; }
+  /* Quick add reveal on card hover */
+  .product-card .quick-add { opacity: 0; transform: translateY(6px); transition: opacity 200ms ease, transform 200ms ease; }
+  .product-card:hover .quick-add, .product-card:focus-within .quick-add { opacity: 1; transform: none; }
+  /* Sticky nav background swap once user scrolls past hero */
+  .nav-solid { background: rgba(255,255,255,0.92); backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid #e5e7eb; }
+  .nav-trans { background: transparent; border-bottom: 1px solid transparent; }
+  .nav-trans .nav-link, .nav-trans .nav-icon { color: #111827; }
+  /* Image placeholder fallback */
+  .ph { background: repeating-linear-gradient(135deg, #efece4 0 12px, #e7e3d8 12px 24px); }
+</style>
+</head>
+<body class="bg-surface text-ink">
+
+<!-- ============================================================== -->
+<!-- NAVIGATION (shared)                                             -->
+<!-- ============================================================== -->
+<header id="nav" class="nav-trans fixed inset-x-0 top-0 z-40 transition-colors duration-300">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2" aria-label="Yassine Store, home">
+      <span class="font-serif text-xl md:text-[22px] tracking-tightish">Yassine<span class="text-accent">.</span></span>
+      <span class="hidden sm:inline text-[11px] uppercase tracking-[0.18em] text-mute">Store</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-10 text-sm" aria-label="Primary">
+      <a class="nav-link hover:text-accent transition-colors" href="index.html">Home</a>
+      <a class="nav-link hover:text-accent transition-colors" href="products.html">Products</a>
+      <a class="nav-link hover:text-accent transition-colors" href="#about">About</a>
+    </nav>
+    <div class="flex items-center gap-1 sm:gap-2">
+      <button class="nav-icon p-2 rounded-full hover:bg-black/5 transition-colors" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a href="login.html" class="nav-icon p-2 rounded-full hover:bg-black/5 transition-colors" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a href="cart.html" class="nav-icon relative p-2 rounded-full hover:bg-black/5 transition-colors" aria-label="Cart, 3 items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7V5a3 3 0 1 1 6 0v2"/></svg>
+        <span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-semibold flex items-center justify-center">3</span>
+      </a>
+      <button id="menuBtn" class="md:hidden p-2 rounded-full hover:bg-black/5" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-line bg-white">
+    <nav class="px-6 py-4 flex flex-col gap-3 text-sm" aria-label="Mobile">
+      <a href="index.html" class="py-2">Home</a>
+      <a href="products.html" class="py-2">Products</a>
+      <a href="#about" class="py-2">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================== -->
+<!-- HERO                                                            -->
+<!-- ============================================================== -->
+<section class="relative">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 pt-28 md:pt-36 pb-16 md:pb-24 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+    <div class="md:col-span-5 lg:col-span-5 fade-up">
+      <p class="text-[12px] tracking-[0.22em] uppercase text-mute mb-5">Spring Edition · 2026</p>
+      <h1 class="font-serif font-light text-[44px] leading-[1.04] sm:text-[56px] md:text-[64px] lg:text-[76px] tracking-tightish">
+        Quietly considered.<br/><em class="not-italic text-accent">Built to last.</em>
+      </h1>
+      <p class="mt-6 max-w-md text-[15px] leading-relaxed text-mute">
+        A small, carefully edited selection of everyday objects — apparel, accessories and home goods made by people who care about how things are made.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="products.html" class="inline-flex items-center gap-2 bg-ink hover:bg-ink2 text-white text-[14px] font-medium px-7 py-4 rounded-full transition-colors">
+          Shop the collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#story" class="text-[14px] underline underline-offset-4 decoration-line hover:decoration-ink transition">Read our story</a>
+      </div>
+    </div>
+
+    <!-- Image bleeds right edge -->
+    <div class="md:col-span-7 lg:col-span-7 relative md:-mr-10 lg:-mr-16 fade-up delay-1">
+      <div class="relative rounded-[2px] overflow-hidden img-zoom aspect-[5/6] md:aspect-[6/7]">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80"
+          alt="Model wearing a soft beige knit, photographed in warm natural light."
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-tr from-black/15 via-transparent to-transparent"></div>
+        <!-- floating product chip -->
+        <div class="hidden md:flex absolute bottom-6 left-6 items-center gap-3 bg-white/95 backdrop-blur px-4 py-3 rounded-full shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          <span class="text-[12px] font-medium">Cashmere crewneck · Oat</span>
+          <span class="text-[12px] text-mute">$240</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- CATEGORY STRIP                                                  -->
+<!-- ============================================================== -->
+<section aria-labelledby="cats" class="max-w-[1440px] mx-auto px-6 md:px-10 pb-20 md:pb-28">
+  <div class="flex items-end justify-between mb-10">
+    <h2 id="cats" class="font-serif text-3xl md:text-4xl tracking-tightish">Shop by category</h2>
+    <a href="products.html" class="hidden sm:inline text-sm text-mute hover:text-ink underline underline-offset-4 decoration-line">View all</a>
+  </div>
+  <ul class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+    <!-- Tile -->
+    <li>
+      <a href="products.html?cat=apparel" class="group block text-center hover-lift">
+        <div class="aspect-square rounded-full overflow-hidden ring-1 ring-line">
+          <img alt="Folded knitwear in soft natural tones" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=600&q=80"/>
+        </div>
+        <p class="mt-4 text-[15px] font-medium">Apparel</p>
+        <p class="text-xs text-mute mt-1">42 pieces</p>
+      </a>
+    </li>
+    <li>
+      <a href="products.html?cat=accessories" class="group block text-center hover-lift">
+        <div class="aspect-square rounded-full overflow-hidden ring-1 ring-line">
+          <img alt="Leather goods, belts and small wallets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=600&q=80"/>
+        </div>
+        <p class="mt-4 text-[15px] font-medium">Accessories</p>
+        <p class="text-xs text-mute mt-1">28 pieces</p>
+      </a>
+    </li>
+    <li>
+      <a href="products.html?cat=home" class="group block text-center hover-lift">
+        <div class="aspect-square rounded-full overflow-hidden ring-1 ring-line">
+          <img alt="Ceramic dishes and a linen runner on a wooden table" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=600&q=80"/>
+        </div>
+        <p class="mt-4 text-[15px] font-medium">Home</p>
+        <p class="text-xs text-mute mt-1">36 pieces</p>
+      </a>
+    </li>
+    <li>
+      <a href="products.html?cat=new" class="group block text-center hover-lift">
+        <div class="aspect-square rounded-full overflow-hidden ring-1 ring-line relative">
+          <img alt="A new-season jacket photographed against a sand-colored wall" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"/>
+          <span class="absolute top-3 right-3 bg-accent text-white text-[10px] tracking-widest uppercase px-2 py-1 rounded-full">New</span>
+        </div>
+        <p class="mt-4 text-[15px] font-medium">New In</p>
+        <p class="text-xs text-mute mt-1">14 pieces</p>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================== -->
+<!-- FEATURED PRODUCTS                                               -->
+<!-- ============================================================== -->
+<section aria-labelledby="featured" class="max-w-[1440px] mx-auto px-6 md:px-10 pb-20 md:pb-28">
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-2">This week</p>
+      <h2 id="featured" class="font-serif text-3xl md:text-4xl tracking-tightish">Featured pieces</h2>
+    </div>
+    <a href="products.html" class="text-sm underline underline-offset-4 decoration-line hover:decoration-ink">Shop all →</a>
+  </div>
+
+  <ul class="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
+    <!-- product 1 -->
+    <li class="product-card group">
+      <a href="#" class="block">
+        <div class="relative aspect-[4/5] overflow-hidden img-zoom bg-[#efece4]">
+          <img alt="Oat cashmere crewneck sweater on hanger" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80"/>
+          <button aria-label="Quick add Cashmere crewneck" class="quick-add absolute left-3 right-3 bottom-3 bg-ink text-white text-[13px] font-medium py-3 rounded-full hover:bg-ink2 transition-colors">Quick add</button>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between">
+          <h3 class="font-serif text-[17px]">Cashmere Crewneck</h3>
+          <span class="text-sm tabular-nums">$240</span>
+        </div>
+        <p class="text-xs text-mute mt-1">Oat · 4 sizes</p>
+      </a>
+    </li>
+    <!-- product 2 -->
+    <li class="product-card group">
+      <a href="#" class="block">
+        <div class="relative aspect-[4/5] overflow-hidden img-zoom bg-[#efece4]">
+          <img alt="Tan leather belt coiled on stone surface" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=700&q=80"/>
+          <span class="absolute top-3 left-3 bg-white text-ink text-[10px] tracking-widest uppercase px-2 py-1 rounded-full ring-1 ring-line">New</span>
+          <button aria-label="Quick add Bridle leather belt" class="quick-add absolute left-3 right-3 bottom-3 bg-ink text-white text-[13px] font-medium py-3 rounded-full hover:bg-ink2 transition-colors">Quick add</button>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between">
+          <h3 class="font-serif text-[17px]">Bridle Leather Belt</h3>
+          <span class="text-sm tabular-nums">$110</span>
+        </div>
+        <p class="text-xs text-mute mt-1">Chestnut · 3 sizes</p>
+      </a>
+    </li>
+    <!-- product 3 -->
+    <li class="product-card group">
+      <a href="#" class="block">
+        <div class="relative aspect-[4/5] overflow-hidden img-zoom bg-[#efece4]">
+          <img alt="Hand-thrown ceramic mug in warm clay tone" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80"/>
+          <button aria-label="Quick add Stoneware mug" class="quick-add absolute left-3 right-3 bottom-3 bg-ink text-white text-[13px] font-medium py-3 rounded-full hover:bg-ink2 transition-colors">Quick add</button>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between">
+          <h3 class="font-serif text-[17px]">Stoneware Mug</h3>
+          <span class="text-sm tabular-nums">$38</span>
+        </div>
+        <p class="text-xs text-mute mt-1">Set of 2 · Clay</p>
+      </a>
+    </li>
+    <!-- product 4 -->
+    <li class="product-card group">
+      <a href="#" class="block">
+        <div class="relative aspect-[4/5] overflow-hidden img-zoom bg-[#efece4]">
+          <img alt="Linen shirt photographed against a sand backdrop" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80"/>
+          <span class="absolute top-3 left-3 bg-accent text-white text-[10px] tracking-widest uppercase px-2 py-1 rounded-full">Sale</span>
+          <button aria-label="Quick add Linen shirt" class="quick-add absolute left-3 right-3 bottom-3 bg-ink text-white text-[13px] font-medium py-3 rounded-full hover:bg-ink2 transition-colors">Quick add</button>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between">
+          <h3 class="font-serif text-[17px]">Relaxed Linen Shirt</h3>
+          <span class="text-sm tabular-nums">
+            <span class="line-through text-mute mr-1">$140</span>
+            <span class="text-accent">$98</span>
+          </span>
+        </div>
+        <p class="text-xs text-mute mt-1">Sand · 5 sizes</p>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================== -->
+<!-- EDITORIAL — Our story                                           -->
+<!-- ============================================================== -->
+<section id="story" class="bg-white border-y border-line">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-20 md:py-28 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+    <div class="md:col-span-6">
+      <div class="aspect-[4/5] overflow-hidden img-zoom">
+        <img alt="Atelier interior with linens hanging on a wooden rail" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1487700160041-babef9c3cb55?auto=format&fit=crop&w=1100&q=80"/>
+      </div>
+    </div>
+    <div class="md:col-span-5 md:col-start-8" id="about">
+      <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-4">Our story</p>
+      <h2 class="font-serif text-3xl md:text-[40px] leading-[1.1] tracking-tightish">
+        Fewer things. <span class="text-accent">Better made.</span>
+      </h2>
+      <p class="mt-6 text-[15px] leading-relaxed text-ink2">
+        Yassine Store began in 2019 as a small atelier in Casablanca. We work with a handful of independent makers across Morocco, Portugal and Japan — small batches, honest materials, prices that reflect the work it took to make them.
+      </p>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink2">
+        Nothing in our shop is here by accident. If it isn't well made, doesn't earn its place, or doesn't last — we don't carry it.
+      </p>
+      <a href="#" class="mt-8 inline-flex items-center gap-2 text-sm font-medium border-b border-ink pb-1 hover:text-accent hover:border-accent transition-colors">
+        Read more about the studio
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- TRUST ROW                                                       -->
+<!-- ============================================================== -->
+<section class="max-w-[1440px] mx-auto px-6 md:px-10 py-14 md:py-20">
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-14 text-center md:text-left">
+    <li class="flex md:items-start gap-4 justify-center md:justify-start">
+      <div class="shrink-0 w-10 h-10 rounded-full bg-white ring-1 ring-line grid place-items-center text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      </div>
+      <div>
+        <p class="font-medium text-[15px]">Complimentary shipping</p>
+        <p class="text-xs text-mute mt-1">On orders over $75 in the US.</p>
+      </div>
+    </li>
+    <li class="flex md:items-start gap-4 justify-center md:justify-start">
+      <div class="shrink-0 w-10 h-10 rounded-full bg-white ring-1 ring-line grid place-items-center text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      </div>
+      <div>
+        <p class="font-medium text-[15px]">30-day returns</p>
+        <p class="text-xs text-mute mt-1">Easy, no-questions-asked exchanges.</p>
+      </div>
+    </li>
+    <li class="flex md:items-start gap-4 justify-center md:justify-start">
+      <div class="shrink-0 w-10 h-10 rounded-full bg-white ring-1 ring-line grid place-items-center text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+      </div>
+      <div>
+        <p class="font-medium text-[15px]">Secure checkout</p>
+        <p class="text-xs text-mute mt-1">Encrypted payments via Stripe.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================== -->
+<!-- NEWSLETTER BAND                                                 -->
+<!-- ============================================================== -->
+<section class="bg-accent text-white">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-16 md:py-20 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-6">
+      <h2 class="font-serif text-3xl md:text-[40px] leading-[1.1] tracking-tightish">Slow letters, not spam.</h2>
+      <p class="mt-3 text-[15px] text-white/85 max-w-md">One thoughtful note a month — new arrivals, atelier visits, the occasional early access. Unsubscribe anytime.</p>
+    </div>
+    <form class="md:col-span-6 flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks ·';">
+      <label for="news" class="sr-only">Email address</label>
+      <input id="news" type="email" required placeholder="you@example.com"
+             class="flex-1 bg-white/95 text-ink placeholder:text-mute px-5 py-4 rounded-full text-[15px] focus:outline-none focus:ring-2 focus:ring-white" />
+      <button class="bg-ink hover:bg-ink2 text-white font-medium px-7 py-4 rounded-full transition-colors">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================== -->
+<!-- FOOTER                                                          -->
+<!-- ============================================================== -->
+<footer class="bg-white border-t border-line">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-16 grid grid-cols-2 md:grid-cols-4 gap-10">
+    <div class="col-span-2 md:col-span-1">
+      <a href="index.html" class="font-serif text-xl">Yassine<span class="text-accent">.</span></a>
+      <p class="mt-3 text-xs text-mute max-w-[14rem]">A small shop for everyday objects, carefully chosen.</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Shop</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="products.html" class="hover:text-accent">Apparel</a></li>
+        <li><a href="products.html" class="hover:text-accent">Accessories</a></li>
+        <li><a href="products.html" class="hover:text-accent">Home</a></li>
+        <li><a href="products.html" class="hover:text-accent">New in</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Help</p>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-accent" href="#">Shipping</a></li>
+        <li><a class="hover:text-accent" href="#">Returns</a></li>
+        <li><a class="hover:text-accent" href="#">Sizing</a></li>
+        <li><a class="hover:text-accent" href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Company</p>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-accent" href="#">Our story</a></li>
+        <li><a class="hover:text-accent" href="#">Journal</a></li>
+        <li><a class="hover:text-accent" href="#">Stockists</a></li>
+        <li><a class="hover:text-accent" href="#">Sustainability</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-mute">
+      <p>© 2026 Yassine Store. All rights reserved.</p>
+      <ul class="flex gap-5">
+        <li><a class="hover:text-ink" href="#">Privacy</a></li>
+        <li><a class="hover:text-ink" href="#">Terms</a></li>
+        <li><a class="hover:text-ink" href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background swap once user scrolls past hero
+  (function(){
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 60) { nav.classList.add('nav-solid'); nav.classList.remove('nav-trans'); }
+      else { nav.classList.remove('nav-solid'); nav.classList.add('nav-trans'); }
+    };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // Mobile menu toggle (small inline JS only)
+  (function(){
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const open = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  })();
+</script>
+</body>
+</html>

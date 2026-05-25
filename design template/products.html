@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Apparel — Yassine Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#111827', ink2:'#1f2937', mute:'#6b7280', line:'#e5e7eb',
+              surface:'#FAFAF7', accent:'#D97757', accent2:'#c2613f',
+              ok:'#15803d', err:'#b91c1c' },
+    fontFamily: { sans:['Inter','ui-sans-serif','sans-serif'], serif:['Fraunces','ui-serif','Georgia','serif'] }
+  }}};
+</script>
+<style>
+  html,body{background:#FAFAF7;color:#111827;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:4px}
+
+  .product-card .img-a{opacity:1;transition:opacity 400ms ease}
+  .product-card .img-b{opacity:0;transition:opacity 400ms ease}
+  .product-card:hover .img-a,.product-card:focus-within .img-a{opacity:0}
+  .product-card:hover .img-b,.product-card:focus-within .img-b{opacity:1}
+
+  /* size pills */
+  .pill input{display:none}
+  .pill span{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:40px;height:34px;padding:0 10px;border:1px solid #e5e7eb;border-radius:999px;
+    font-size:12px;color:#374151;background:#fff;cursor:pointer;
+    transition:border-color 160ms,background 160ms,color 160ms;
+  }
+  .pill input:checked + span{border-color:#111827;background:#111827;color:#fff}
+  .pill:hover span{border-color:#9ca3af}
+
+  /* color swatches */
+  .swatch input{display:none}
+  .swatch span{
+    width:28px;height:28px;border-radius:999px;display:inline-block;
+    box-shadow:0 0 0 1px #e5e7eb inset; cursor:pointer;
+    transition: box-shadow 160ms, transform 160ms;
+  }
+  .swatch input:checked + span{box-shadow:0 0 0 1.5px #111827, 0 0 0 4px #fff inset;}
+  .swatch:hover span{transform:scale(1.05)}
+
+  /* range slider */
+  input[type=range]{ -webkit-appearance:none; appearance:none; height:2px; background:#e5e7eb; border-radius:999px; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:999px;
+    background:#111827; border:3px solid #fff; box-shadow:0 0 0 1px #111827; cursor:pointer; }
+  input[type=range]::-moz-range-thumb{ width:18px; height:18px; border-radius:999px; background:#111827; border:3px solid #fff; box-shadow:0 0 0 1px #111827; cursor:pointer; }
+
+  /* toggle */
+  .toggle{ width:36px;height:20px;background:#e5e7eb;border-radius:999px;position:relative;transition:background 160ms;}
+  .toggle::after{ content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; background:#fff; border-radius:999px; transition:left 160ms; box-shadow:0 1px 2px rgba(0,0,0,0.15);}
+  input[type=checkbox]:checked + .toggle{background:#111827}
+  input[type=checkbox]:checked + .toggle::after{left:18px}
+
+  /* checkbox */
+  .check{ width:16px;height:16px;border:1.5px solid #9ca3af;border-radius:4px;display:inline-grid;place-items:center;background:#fff;transition:all 160ms;}
+  input[type="checkbox"]:checked + .check{background:#111827;border-color:#111827}
+  input[type="checkbox"]:checked + .check svg{opacity:1}
+  .check svg{opacity:0}
+
+  /* heart wishlist toggle */
+  .heart svg{transition:fill 200ms, stroke 200ms, transform 200ms;}
+  .heart.on svg{fill:#D97757; stroke:#D97757; transform:scale(1.08)}
+
+  /* hide-on-mobile drawer */
+  @media (max-width: 1023px) {
+    .drawer { position: fixed; inset: 0; z-index: 50; transform: translateX(-100%); transition: transform 240ms ease; background: #fff; overflow:auto;}
+    .drawer.open { transform: translateX(0); }
+    .drawer-backdrop { position:fixed; inset:0; z-index:49; background:rgba(0,0,0,0.4); opacity:0; pointer-events:none; transition:opacity 240ms;}
+    .drawer-backdrop.open{ opacity:1; pointer-events:auto;}
+  }
+</style>
+</head>
+<body class="bg-surface text-ink">
+
+<!-- ============================================================== -->
+<!-- NAV (sticky solid — no transparent state on internal pages)     -->
+<!-- ============================================================== -->
+<header class="sticky top-0 z-40 bg-white/92 backdrop-blur border-b border-line">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-xl tracking-tight">Yassine<span class="text-accent">.</span></a>
+    <nav class="hidden md:flex items-center gap-10 text-sm" aria-label="Primary">
+      <a class="hover:text-accent" href="index.html">Home</a>
+      <a class="text-accent" aria-current="page" href="products.html">Products</a>
+      <a class="hover:text-accent" href="index.html#about">About</a>
+    </nav>
+    <div class="flex items-center gap-1">
+      <button class="p-2 rounded-full hover:bg-black/5" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a href="login.html" class="p-2 rounded-full hover:bg-black/5" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a href="cart.html" class="relative p-2 rounded-full hover:bg-black/5" aria-label="Cart, 3 items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7V5a3 3 0 1 1 6 0v2"/></svg>
+        <span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-semibold flex items-center justify-center">3</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1440px] mx-auto px-6 md:px-10 pt-10 md:pt-12 pb-24">
+
+  <!-- breadcrumbs -->
+  <nav class="text-xs text-mute mb-6" aria-label="Breadcrumb">
+    <ol class="flex items-center gap-2">
+      <li><a href="index.html" class="hover:text-ink">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href="products.html" class="hover:text-ink">Shop</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="text-ink">Apparel</li>
+    </ol>
+  </nav>
+
+  <!-- Page header -->
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+    <div>
+      <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-2">Collection</p>
+      <h1 class="font-serif text-4xl md:text-5xl tracking-tight">Apparel</h1>
+      <p class="mt-3 text-sm text-mute">Showing <span class="text-ink font-medium">42 pieces</span> · Spring 2026</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="filtersBtn" class="lg:hidden inline-flex items-center gap-2 text-sm font-medium border border-line bg-white px-4 py-2.5 rounded-full hover:border-ink transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+        Filters
+      </button>
+      <label class="sr-only" for="sort">Sort</label>
+      <div class="relative">
+        <select id="sort" class="appearance-none bg-white border border-line text-sm px-4 pr-9 py-2.5 rounded-full hover:border-ink focus:border-ink focus:outline-none cursor-pointer">
+          <option>Featured</option>
+          <option>Price · low to high</option>
+          <option>Price · high to low</option>
+          <option>Newest</option>
+        </select>
+        <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected filter chips -->
+  <div class="flex flex-wrap items-center gap-2 mb-8" aria-label="Active filters">
+    <span class="text-[11px] tracking-[0.22em] uppercase text-mute mr-1">Filters</span>
+    <button class="group inline-flex items-center gap-1.5 bg-white border border-line text-[13px] px-3 py-1.5 rounded-full hover:border-ink">
+      Knitwear
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-mute group-hover:text-ink"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="group inline-flex items-center gap-1.5 bg-white border border-line text-[13px] px-3 py-1.5 rounded-full hover:border-ink">
+      $80 – $260
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-mute group-hover:text-ink"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="group inline-flex items-center gap-1.5 bg-white border border-line text-[13px] px-3 py-1.5 rounded-full hover:border-ink">
+      <span class="w-3 h-3 rounded-full bg-[#d8c9a8] ring-1 ring-line"></span>
+      Oat
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-mute group-hover:text-ink"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="text-[13px] text-mute hover:text-ink underline underline-offset-4 decoration-line ml-1">Clear all</button>
+  </div>
+
+  <div class="grid lg:grid-cols-[260px_1fr] gap-10 lg:gap-14">
+
+    <!-- ============================================================== -->
+    <!-- FILTER SIDEBAR (drawer on mobile)                               -->
+    <!-- ============================================================== -->
+    <aside id="filters" class="drawer lg:!static lg:!transform-none">
+      <div class="lg:hidden flex items-center justify-between p-5 border-b border-line">
+        <p class="font-serif text-xl">Filters</p>
+        <button id="filtersClose" class="p-2 -m-2" aria-label="Close filters">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 lg:p-0 space-y-8">
+        <!-- Category -->
+        <section>
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-mute mb-4">Category</h3>
+          <ul class="space-y-3 text-sm">
+            <li><label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" class="sr-only peer" checked>
+              <span class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span class="flex-1">Knitwear</span><span class="text-mute text-xs">18</span>
+            </label></li>
+            <li><label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <span class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span class="flex-1">Shirts &amp; tops</span><span class="text-mute text-xs">12</span>
+            </label></li>
+            <li><label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <span class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span class="flex-1">Outerwear</span><span class="text-mute text-xs">6</span>
+            </label></li>
+            <li><label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <span class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span class="flex-1">Trousers</span><span class="text-mute text-xs">6</span>
+            </label></li>
+          </ul>
+        </section>
+
+        <!-- Price -->
+        <section>
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-mute mb-4">Price range</h3>
+          <div class="px-1">
+            <input type="range" min="0" max="500" value="260" class="w-full" aria-label="Maximum price"/>
+            <div class="flex justify-between text-xs text-mute mt-3">
+              <span>$0</span>
+              <span class="text-ink">Up to $260</span>
+              <span>$500</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sizes -->
+        <section>
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-mute mb-4">Size</h3>
+          <div class="flex flex-wrap gap-2">
+            <label class="pill"><input type="checkbox"/><span>XS</span></label>
+            <label class="pill"><input type="checkbox" checked/><span>S</span></label>
+            <label class="pill"><input type="checkbox" checked/><span>M</span></label>
+            <label class="pill"><input type="checkbox"/><span>L</span></label>
+            <label class="pill"><input type="checkbox"/><span>XL</span></label>
+          </div>
+        </section>
+
+        <!-- Colors -->
+        <section>
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-mute mb-4">Color</h3>
+          <div class="flex flex-wrap gap-3">
+            <label class="swatch" title="Oat"><input type="checkbox" checked/><span style="background:#d8c9a8"></span></label>
+            <label class="swatch" title="Charcoal"><input type="checkbox"/><span style="background:#1f2937"></span></label>
+            <label class="swatch" title="Sand"><input type="checkbox"/><span style="background:#e5dac4"></span></label>
+            <label class="swatch" title="Terracotta"><input type="checkbox"/><span style="background:#D97757"></span></label>
+            <label class="swatch" title="Sage"><input type="checkbox"/><span style="background:#9aa991"></span></label>
+            <label class="swatch" title="Cream"><input type="checkbox"/><span style="background:#f3ecdf"></span></label>
+            <label class="swatch" title="Slate"><input type="checkbox"/><span style="background:#6b7280"></span></label>
+          </div>
+        </section>
+
+        <!-- In stock -->
+        <section class="flex items-center justify-between">
+          <div>
+            <h3 class="text-[13px] font-medium">In stock only</h3>
+            <p class="text-xs text-mute mt-1">Hide sold-out pieces.</p>
+          </div>
+          <label class="cursor-pointer">
+            <input type="checkbox" class="sr-only" checked />
+            <span class="toggle inline-block"></span>
+          </label>
+        </section>
+
+        <button class="lg:hidden w-full bg-ink text-white py-3 rounded-full font-medium">Apply filters</button>
+      </div>
+    </aside>
+    <div id="filtersBackdrop" class="drawer-backdrop lg:hidden"></div>
+
+    <!-- ============================================================== -->
+    <!-- PRODUCT GRID                                                    -->
+    <!-- ============================================================== -->
+    <section>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+
+        <!-- card factory: 9 cards -->
+        <!-- 1 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Cashmere crewneck on hanger" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Cashmere crewneck folded detail" src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Add Cashmere crewneck to wishlist" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+              <span class="absolute top-3 left-3 bg-white text-ink text-[10px] tracking-widest uppercase px-2 py-1 rounded-full ring-1 ring-line">New</span>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Cashmere Crewneck</h3>
+              <span class="text-sm tabular-nums">$240</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Oat · 4 sizes</p>
+          </a>
+        </li>
+        <!-- 2 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Linen overshirt photographed on a sand backdrop" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Linen overshirt detail" src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Linen overshirt" class="heart on absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+              <span class="absolute top-3 left-3 bg-accent text-white text-[10px] tracking-widest uppercase px-2 py-1 rounded-full">Sale</span>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Relaxed Linen Shirt</h3>
+              <span class="text-sm tabular-nums"><span class="line-through text-mute mr-1">$140</span><span class="text-accent">$98</span></span>
+            </div>
+            <p class="text-xs text-mute mt-1">Sand · 5 sizes</p>
+          </a>
+        </li>
+        <!-- 3 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Merino turtleneck in charcoal" src="https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Merino turtleneck close-up" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Merino turtleneck" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Merino Turtleneck</h3>
+              <span class="text-sm tabular-nums">$185</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Charcoal · 5 sizes</p>
+          </a>
+        </li>
+        <!-- 4 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Wool overcoat in cream" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Wool overcoat detail" src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Wool overcoat" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Wool Overcoat</h3>
+              <span class="text-sm tabular-nums">$420</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Cream · 4 sizes</p>
+          </a>
+        </li>
+        <!-- 5 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Pleated trousers folded" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Pleated trousers worn" src="https://images.unsplash.com/photo-1593030103066-0093718efeb9?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Pleated trousers" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Pleated Trouser</h3>
+              <span class="text-sm tabular-nums">$160</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Stone · 5 sizes</p>
+          </a>
+        </li>
+        <!-- 6 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Boxy tee in oat" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Boxy tee detail" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Boxy tee" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+              <span class="absolute top-3 left-3 bg-white text-ink text-[10px] tracking-widest uppercase px-2 py-1 rounded-full ring-1 ring-line">New</span>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Boxy Cotton Tee</h3>
+              <span class="text-sm tabular-nums">$58</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Oat · 5 sizes</p>
+          </a>
+        </li>
+        <!-- 7 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Silk scarf draped over chair" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Silk scarf detail" src="https://images.unsplash.com/photo-1612722432474-b971cdcea546?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Silk scarf" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Hand-rolled Silk Scarf</h3>
+              <span class="text-sm tabular-nums">$135</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Terracotta · One size</p>
+          </a>
+        </li>
+        <!-- 8 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Cotton oxford shirt" src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Cotton oxford shirt detail" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Oxford shirt" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Garment-dyed Oxford</h3>
+              <span class="text-sm tabular-nums">$120</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Sky · 5 sizes</p>
+          </a>
+        </li>
+        <!-- 9 -->
+        <li class="product-card group">
+          <a href="#" class="block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#efece4]">
+              <img class="img-a absolute inset-0 w-full h-full object-cover" alt="Cardigan in soft sage" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80"/>
+              <img class="img-b absolute inset-0 w-full h-full object-cover" alt="Cardigan close detail" src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80"/>
+              <button aria-label="Wishlist Boucle cardigan" class="heart absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 grid place-items-center hover:bg-white hover:shadow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex items-baseline justify-between">
+              <h3 class="font-serif text-[17px]">Bouclé Cardigan</h3>
+              <span class="text-sm tabular-nums">$210</span>
+            </div>
+            <p class="text-xs text-mute mt-1">Sage · 4 sizes</p>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Pagination -->
+      <nav class="mt-16 flex items-center justify-center gap-1" aria-label="Pagination">
+        <button class="w-10 h-10 rounded-full text-mute hover:text-ink hover:bg-white border border-transparent hover:border-line transition" aria-label="Previous page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="mx-auto"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="w-10 h-10 rounded-full bg-ink text-white text-sm font-medium" aria-current="page">1</button>
+        <button class="w-10 h-10 rounded-full hover:bg-white border border-transparent hover:border-line text-sm">2</button>
+        <button class="w-10 h-10 rounded-full hover:bg-white border border-transparent hover:border-line text-sm">3</button>
+        <span class="px-2 text-mute">…</span>
+        <button class="w-10 h-10 rounded-full hover:bg-white border border-transparent hover:border-line text-sm">5</button>
+        <button class="w-10 h-10 rounded-full text-mute hover:text-ink hover:bg-white border border-transparent hover:border-line transition" aria-label="Next page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="mx-auto"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
+
+      <!-- =================== EMPTY STATE REFERENCE =================== -->
+      <section class="mt-24 pt-12 border-t border-line">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-mute mb-6 flex items-center gap-3">
+          <span class="inline-block w-8 h-px bg-line"></span>
+          Empty state · for when filters return zero results
+        </p>
+        <div class="bg-white border border-line rounded-2xl p-10 md:p-16 text-center max-w-2xl mx-auto">
+          <!-- soft illustration -->
+          <div class="mx-auto w-20 h-20 rounded-full bg-surface grid place-items-center mb-6">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="1.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/><path d="M8 11h6" stroke-dasharray="2 2"/></svg>
+          </div>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-tight">No matches in this view</h2>
+          <p class="mt-3 text-sm text-mute max-w-md mx-auto">We couldn't find anything in <span class="text-ink">Apparel</span> that matches all your filters. Try widening your price range or removing a color.</p>
+          <div class="mt-7 flex flex-wrap gap-3 justify-center">
+            <button class="bg-ink text-white text-[13px] font-medium px-5 py-3 rounded-full hover:bg-ink2 transition-colors">Clear filters</button>
+            <a href="products.html" class="border border-line bg-white text-[13px] font-medium px-5 py-3 rounded-full hover:border-ink transition-colors">Browse all products</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<!-- ============================================================== -->
+<!-- FOOTER (condensed)                                              -->
+<!-- ============================================================== -->
+<footer class="bg-white border-t border-line mt-10">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-12 grid grid-cols-2 md:grid-cols-4 gap-10">
+    <div class="col-span-2 md:col-span-1">
+      <p class="font-serif text-xl">Yassine<span class="text-accent">.</span></p>
+      <p class="mt-3 text-xs text-mute max-w-[14rem]">A small shop for everyday objects, carefully chosen.</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Shop</p>
+      <ul class="space-y-2 text-sm"><li><a href="products.html" class="hover:text-accent">Apparel</a></li><li><a href="products.html" class="hover:text-accent">Accessories</a></li><li><a href="products.html" class="hover:text-accent">Home</a></li><li><a href="products.html" class="hover:text-accent">New in</a></li></ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Help</p>
+      <ul class="space-y-2 text-sm"><li><a class="hover:text-accent" href="#">Shipping</a></li><li><a class="hover:text-accent" href="#">Returns</a></li><li><a class="hover:text-accent" href="#">Sizing</a></li><li><a class="hover:text-accent" href="#">Contact</a></li></ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-mute mb-4">Newsletter</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="you@example.com" class="flex-1 bg-surface border border-line px-3 py-2 rounded-full text-sm focus:outline-none focus:border-ink"/>
+        <button class="bg-ink text-white text-sm px-4 py-2 rounded-full hover:bg-ink2">→</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-mute">
+      <p>© 2026 Yassine Store. All rights reserved.</p>
+      <ul class="flex gap-5"><li><a class="hover:text-ink" href="#">Privacy</a></li><li><a class="hover:text-ink" href="#">Terms</a></li><li><a class="hover:text-ink" href="#">Cookies</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile filter drawer
+  (function(){
+    const f = document.getElementById('filters');
+    const bd = document.getElementById('filtersBackdrop');
+    const open = document.getElementById('filtersBtn');
+    const close = document.getElementById('filtersClose');
+    if (!f || !open) return;
+    const show = () => { f.classList.add('open'); bd.classList.add('open'); document.body.style.overflow='hidden'; };
+    const hide = () => { f.classList.remove('open'); bd.classList.remove('open'); document.body.style.overflow=''; };
+    open.addEventListener('click', show);
+    close.addEventListener('click', hide);
+    bd.addEventListener('click', hide);
+  })();
+
+  // Wishlist heart toggle
+  document.querySelectorAll('.heart').forEach(h => {
+    h.addEventListener('click', e => { e.preventDefault(); h.classList.toggle('on'); });
+  });
+</script>
+</body>
+</html>
